@@ -1,0 +1,8 @@
+@model _31241024731_MaTuanKiet.Models.HoaDon
+
+<a class="nav-link text-dark"
+   asp-controller="Movies"
+   asp-action="AddToCart">
+    Giỏ hàng của bạn: @Model.ChiTietHoaDons.Sum(item => item.SoLuong) vé,
+    @Model.TongTien.ToString("N0") đ
+</a>

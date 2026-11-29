@@ -1,0 +1,59 @@
+@model _31241024731_MaTuanKiet.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ vé";
+}
+
+<h1>Giỏ vé</h1>
+
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+    <p>Giỏ vé đang trống.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Phim</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ChiTietHoaDons)
+            {
+                <tr>
+                    <td>@item.MovieObj.Title</td>
+                    <td>@item.SoLuong</td>
+                    <td>@(item.MovieObj.Price.ToString("N0")) đ</td>
+                    <td>@((item.MovieObj.Price * item.SoLuong).ToString("N0")) đ</td>
+                    <td>
+                        <form asp-controller="Movies"
+                              asp-action="RemoveFromCart"
+                              asp-route-id="@item.MaMovie"
+                              method="post">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4">Tổng tiền</th>
+                <th>@(Model.TongTien.ToString("N0")) đ</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a asp-controller="Movies" asp-action="Checkout" class="btn btn-primary">
+        Tiến hành đặt vé
+    </a>
+}
+
+<a asp-action="Index" class="btn btn-outline-primary">Tiếp tục chọn phim</a>

@@ -1,0 +1,50 @@
+@model IEnumerable<_31241024731_MaTuanKiet.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<h1>Danh sách phim</h1>
+<p>31241024731 - Mã Tuấn Kiệt</p>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Thêm phim</a>
+</p>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-12 col-sm-6 col-lg-4">
+            <article class="card h-100">
+                <img src="@(string.IsNullOrWhiteSpace(item.PicturePath)
+                              ? "/images/no-image.jpg"
+                              : item.PicturePath)"
+                     alt="Poster phim @item.Title"
+                     class="card-img-top"
+                     style="height: 260px; object-fit: contain;" />
+
+                <div class="card-body">
+                    <h2 class="h5 card-title">@item.Title</h2>
+                    <p>@item.Summary</p>
+                    <p class="mb-1">Thể loại: @(item.GenreObj?.Name ?? "Chưa phân loại")</p>
+                    <p class="mb-1">Ngày phát hành: @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                    <p class="mb-1">Xếp hạng: @item.Rated / 5</p>
+                    <p class="fw-bold">Giá vé: @item.Price.ToString("N0") đ</p>
+
+                    <form asp-controller="Movies"
+                          asp-action="AddToCart"
+                          asp-route-id="@item.ID"
+                          method="post">
+                        <button type="submit" class="btn btn-primary">Mua</button>
+                    </form>
+                </div>
+
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@item.ID">Sửa</a> |
+                    <a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                </div>
+            </article>
+        </div>
+    }
+</div>
